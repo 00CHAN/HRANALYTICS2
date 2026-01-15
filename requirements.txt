@@ -1,0 +1,10 @@
+streamlit
+langchain
+langchain-community
+chromadb
+ollama
+easyocr
+pandas
+pillow
+fpdf
+opencv-python-headless
