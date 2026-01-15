@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISRP Academic Promotion System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>ISRP Academic Promotion System</h1>
+                <p>Role-Based Access Control</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Role</label>
+                    <select id="roleSelect" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="hr">HR Staff</option>
+                        <option value="faculty">Employee / Faculty</option>
+                        <option value="capp">CAPP Panel</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <div class="login-demo">
+                <p><strong>Demo Accounts:</strong></p>
+                <p>Admin: admin / admin123</p>
+                <p>HR: hr / hr123</p>
+                <p>Faculty: faculty / faculty123</p>
+                <p>CAPP: capp / capp123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app-container hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>ISRP System</h2>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- Menu items will be populated by JavaScript -->
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <strong id="currentUser">User</strong>
+                        <span id="currentRole">Role</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon" id="chatbotToggle" title="AI Assistant">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                    <button class="btn-icon" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area" id="contentArea">
+                <!-- Content will be dynamically loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="modal">
+        <div class="modal-content chatbot-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-robot"></i> AI Decision-Support Assistant</h3>
+                <button class="modal-close" id="chatbotClose">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chat-message bot">
+                    <i class="fas fa-robot"></i>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI Decision-Support Assistant with XAI capabilities. I can explain eligibility decisions, analyze trends, and answer questions about the system.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything about the system... (e.g., 'Why was Prof. X marked ineligible?')">
+                <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="chatbot-suggestions" id="chatbotSuggestions">
+                <button class="suggestion-btn" data-query="What documents am I missing?">Missing Documents</button>
+                <button class="suggestion-btn" data-query="Show top 5 eligible candidates">Top Candidates</button>
+                <button class="suggestion-btn" data-query="What are the system trends?">System Trends</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script src="hr.js"></script>
+    <script src="faculty.js"></script>
+    <script src="capp.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
